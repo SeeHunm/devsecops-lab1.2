@@ -20,7 +20,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}:/src" \
             semgrep/semgrep \
-            semgrep scan --config=p/javascript --config=p/secrets --metrics=off /src
+            semgrep scan --config=p/javascript --config=p/secrets --metrics=off --error /src
 
 
   container-security:
