@@ -5,7 +5,7 @@ const PORT = process.env.PORT || 3000;
 app.get('/', (req, res) => {
     res.json({
         status: "OK",
-        message: "Servidor seguro operando correctamente"
+        message: "Servidor seguro validado por CI"
     });
 });
 
