@@ -81,7 +81,7 @@ jobs:
       - name: Configurar llave privada SSH de Produccion
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.EC2_PROD_SSH_KEY }}" > ~/.ssh/ prod-key.pem
+          echo "${{ secrets.EC2_PROD_SSH_KEY }}" > ~/.ssh/prod-key.pem
           chmod 600 ~/.ssh/prod-key.pem
 
       - name: Transferir imagen y desplegar contenedor en EC2 Produccion
