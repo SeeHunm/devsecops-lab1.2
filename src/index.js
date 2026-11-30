@@ -9,7 +9,7 @@ const API_KEY = process.env.API_SECRET_KEY || 'NO_CONFIGURADA';
 app.get('/', (req, res) => {
   res.json({
     status: "OK",
-    message: "Servidor seguro operando correctamente"
+    message: "Despliegue Automatico DevSecOps v3.0 en AWS EC2"
   });
 });
 
