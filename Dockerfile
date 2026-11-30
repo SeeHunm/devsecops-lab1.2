@@ -1,23 +1,10 @@
-# 1. Usar imagen base oficial y ligera
-FROM node:20-alpine
-
-# 2. Crear directorio de trabajo
+FROM node:22-alpine
 WORKDIR /app
-
-# 3. Copiar archivos de dependencias
 COPY package*.json ./
-
-# 4. Instalar dependencias de producción
-RUN npm ci --only=production
-
-# 5. Copiar código fuente
+RUN npm ci --only=production \
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx /opt/yarn*
 COPY src/ ./src/
-
-# 6. Ejecutar con usuario sin privilegios
 USER node
-
-# 7. Exponer puerto
 EXPOSE 3000
-
-# 8. Comando de ejecución
 CMD ["node", "src/index.js"]
